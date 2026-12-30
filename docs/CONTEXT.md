@@ -4,7 +4,7 @@ Resumo do que foi decidido antes do código. Atualizado em 30/12/2026.
 
 ## Objetivo
 
-App de portfólio para atrair clientes freelance, com padrão sênior e chance de virar produto. Inspirado no fluxo do Hevy e do Hevy Coach, sem copiar telas, textos ou conteúdo. Quem mantém o projeto tem nível intermediário a avançado e escreve em português do Brasil.
+App de portfólio com padrão sênior e chance de virar produto. Inspirado no fluxo do Hevy e do Hevy Coach, sem copiar telas, textos ou conteúdo. Quem mantém o projeto escreve em português do Brasil.
 
 ## Estado
 

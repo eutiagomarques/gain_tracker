@@ -1,9 +1,15 @@
 export { Button } from './button';
 export { Card } from './card';
+export { ChoiceChips } from './choice-chips';
+export { useDialogs } from './dialogs';
 export { EmptyState } from './empty-state';
+export { FieldError } from './field-error';
+export { Footer } from './footer';
+export { IconButton } from './icon-button';
 export { NumberField } from './number-field';
 export { Screen } from './screen';
 export { SetCheck } from './set-check';
 export { Text } from './text';
+export { TextField } from './text-field';
 export { useTheme } from './theme';
-export { fontFamily, spacing, typography } from './tokens';
+export { fontFamily, iconSize, opacity, spacing, stroke, typography } from './tokens';

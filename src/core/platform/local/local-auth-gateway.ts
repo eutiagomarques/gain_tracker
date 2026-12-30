@@ -1,4 +1,5 @@
-import type { AuthGateway, Session, Unsubscribe } from '../auth-gateway';
+import type { Unsubscribe } from '../../domain/observable';
+import type { AuthGateway, Session } from '../auth-gateway';
 
 /** The app is complete without an account: there is always one local session, and it never changes. */
 export class LocalAuthGateway implements AuthGateway {

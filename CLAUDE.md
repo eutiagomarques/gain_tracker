@@ -2,7 +2,7 @@
 
 App Expo (Android e iOS) para registro de treinos de força. Offline-first. Código em inglês, textos do produto em pt-BR via i18n.
 
-Leia antes de mudar algo: `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`. Tokens: `docs/design-tokens.json`.
+Leia antes de mudar algo: `docs/CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`. Visual: `docs/DESIGN.md` e `docs/design-tokens.json`.
 
 ## Regras que não se quebram
 

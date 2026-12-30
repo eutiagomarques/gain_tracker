@@ -7,4 +7,6 @@ App Android e iOS para registro de treinos de força, evolução de carga e reco
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Skills, MCPs e qualidade](docs/AI_TOOLING.md)
+- [Contexto e estado atual](docs/CONTEXT.md)
+- [Identidade e design system](docs/DESIGN.md)
 - [Tokens de design](docs/design-tokens.json)

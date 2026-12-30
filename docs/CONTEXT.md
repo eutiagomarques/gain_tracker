@@ -8,10 +8,11 @@ App de portfólio para atrair clientes freelance, com padrão sênior e chance d
 
 ## Estado
 
-- Etapa 1 implementada na branch `feat/etapa-1-fundacao`, aguardando revisão. **Próximo passo: etapa 2 do `ROADMAP.md`.**
+- Etapa 1 na branch `feat/etapa-1-fundacao`, enviada ao GitHub com o CI verde.
+- Etapa 2 implementada na branch `feat/etapa-2-exercicios-rotinas`, que parte da etapa 1, aguardando revisão. **Próximo passo, depois do OK: etapa 3 do `ROADMAP.md`.**
+- Aceite da etapa 2 conferido: no Android em modo avião e no iOS em build Release sem Metro, a rotina continuou lá depois de encerrar o app.
 - Build nativo e execução provados em simulador iOS 26.5 (Xcode 27.3) e emulador Android 37. Falta testar em aparelho físico.
-- A branch junta duas implementações feitas em paralelo, uma neste Mac e outra em contêiner na nuvem. Base: a do Mac, provada nos simuladores. Da nuvem: portas `Telemetry` e `AuthGateway`, `composition-root.ts`, tela de erro, perfil local em Ajustes e testes.
-- O CI passou no GitHub só na versão da nuvem. A versão junta ainda não foi enviada.
+- A etapa 1 junta duas implementações feitas em paralelo, uma neste Mac e outra em contêiner na nuvem. Base: a do Mac, provada nos simuladores. Da nuvem: portas `Telemetry` e `AuthGateway`, `composition-root.ts`, tela de erro, perfil local em Ajustes e testes.
 
 ## Forma de trabalho
 
@@ -30,7 +31,7 @@ Num projeto descartável com o template `default@sdk-58`:
 - Logo após criar o projeto, `tsc` reclamou de tipos de CSS (`global.css`, `*.module.css`) do código de exemplo. Não investigado: ver se some ao remover o exemplo ou ao gerar `expo-env.d.ts`.
 - `eslint-plugin-react-native-a11y` só aceita ESLint até a 8. `typescript-eslint` só aceita TypeScript abaixo de 6.1. `victory-native` 45 pede Skia mais novo que o do SDK 58.
 - `withExclusiveTransactionAsync` abre outra conexão e ignora `PRAGMA foreign_keys`. Para manter chaves estrangeiras, usar `withTransactionAsync`.
-- Migrações do Drizzle no app exigem importar `.sql` (`babel-plugin-inline-import` e `sql` em `sourceExts` do Metro). Ainda não testado no bundle.
+- Migrações do Drizzle no app exigem importar `.sql` (`babel-plugin-inline-import` e `sql` em `sourceExts` do Metro). Provado na etapa 2, nos bundles das duas plataformas.
 
 ## O que a etapa 1 ensinou
 
@@ -48,6 +49,18 @@ Num projeto descartável com o template `default@sdk-58`:
 - O `ErrorBoundary` da rota raiz substitui o layout inteiro, por isso traz o próprio `KeyboardProvider`.
 - Não rodar `expo-doctor` por `npm run -s`: o modo silencioso faz verificações falharem.
 - `expo-localization` ficou de fora: só há pt-BR. Entra quando houver outro idioma.
+
+## O que a etapa 2 ensinou
+
+- O Babel guarda em cache o arquivo que importa o `.sql`. Se só o `.sql` mudar, abrir o Metro com `-c`.
+- `PRAGMA foreign_keys = ON` vem depois das migrações. Ligado antes, recriar uma tabela numa migração apagaria os filhos em cascata.
+- O aviso de mudança do `expo-sqlite` dispara por linha e antes do commit. Os repositórios avisam por conta própria (`core/db/changes.ts`), uma vez, depois da transação.
+- No iOS o conteúdo passa por baixo do cabeçalho translúcido. Tela com busca fixa, fora da rolagem, precisa de cabeçalho opaco (`solidHeader` em `app/_layout.tsx`).
+- O teclado numérico do iOS não tem tecla de fechar. O rodapé de `Screen` sobe com o teclado para a ação principal nunca ficar escondida.
+- `usePreventRemove`: antes de `repeat()` ou de liberar a saída, a condição tem de virar `false` no mesmo gesto. É o que `settle()` faz no rascunho.
+- `fast-check` 5 e FlashList 2 só publicam ESM: entram em `transformIgnorePatterns` do Jest, e o primeiro se importa com `import * as fc`.
+- O teste de arquitetura usa caminhos de arquivos reais. Ao apagar um arquivo citado lá, a regra deixa de ser exercitada e o teste falha.
+- Exercícios por tempo, como prancha, ficaram fora do catálogo até o app registrar duração.
 
 ## Versões instaladas no teste
 

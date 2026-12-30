@@ -2,7 +2,7 @@
 
 App Android e iOS para registro de treinos de força, evolução de carga e recordes pessoais. Offline-first, em React Native e TypeScript.
 
-**Estado:** etapa 1 (fundação) implementada. Próxima: exercícios e rotinas.
+**Estado:** etapas 1 (fundação) e 2 (exercícios e rotinas) implementadas. Próxima: treino em execução.
 
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -29,3 +29,11 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 ```
 
 `npm run check` roda formato, lint, tipos, testes, knip e expo-doctor. A galeria de componentes fica em Ajustes, só em desenvolvimento.
+
+Para mudar o banco, edite `src/core/db/schema.ts` e gere a migração. Uma migração já publicada não se edita:
+
+```bash
+npm run db:generate -- --name descreva_a_mudanca
+```
+
+O Babel embute o `.sql` no código e não percebe quando só ele muda. Depois de gerar, abra o Metro com `npx expo start --dev-client -c`.

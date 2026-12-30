@@ -8,8 +8,9 @@ App de portfólio para atrair clientes freelance, com padrão sênior e chance d
 
 ## Estado
 
-- Etapa 1 na branch `feat/etapa-1-fundacao`, enviada ao GitHub com o CI verde.
-- Etapa 2 implementada na branch `feat/etapa-2-exercicios-rotinas`, que parte da etapa 1, aguardando revisão. **Próximo passo, depois do OK: etapa 3 do `ROADMAP.md`.**
+- Etapas 1 e 2 implementadas, com o CI verde. Um só pull request, de `feat/etapa-2-exercicios-rotinas` para `main`, traz as duas, porque a branch da etapa 2 parte da etapa 1.
+- **Próximo passo, depois da revisão e do OK: etapa 3 do `ROADMAP.md`**, numa branch nova.
+- Pendente da etapa 2: mostrar os novos primitivos (campo de texto, opções, botão de ícone, rodapé) na galeria.
 - Aceite da etapa 2 conferido: no Android em modo avião e no iOS em build Release sem Metro, a rotina continuou lá depois de encerrar o app.
 - Build nativo e execução provados em simulador iOS 26.5 (Xcode 27.3) e emulador Android 37. Falta testar em aparelho físico.
 - A etapa 1 junta duas implementações feitas em paralelo, uma neste Mac e outra em contêiner na nuvem. Base: a do Mac, provada nos simuladores. Da nuvem: portas `Telemetry` e `AuthGateway`, `composition-root.ts`, tela de erro, perfil local em Ajustes e testes.

@@ -18,3 +18,7 @@ GoogleService-Info.plist
 *.mobileprovision
 .DS_Store
 *.log
+expo-env.d.ts
+*.tsbuildinfo
+.kotlin/
+.metro-health-check*

@@ -8,9 +8,9 @@ App de portfólio para atrair clientes freelance, com padrão sênior e chance d
 
 ## Estado
 
-- Planejamento aprovado. **Próximo passo: etapa 1 do `ROADMAP.md`.**
-- Nenhum código do app existe ainda.
-- Falta provar build nativo e execução em iOS e Android.
+- Etapa 1 implementada na branch `feat/etapa-1-fundacao`, aguardando revisão. **Próximo passo: etapa 2 do `ROADMAP.md`.**
+- Build nativo e execução provados em simulador iOS 26.5 (Xcode 27.3) e emulador Android 37. Falta testar em aparelho físico.
+- O CI ainda não rodou no GitHub.
 
 ## Forma de trabalho
 
@@ -31,7 +31,19 @@ Num projeto descartável com o template `default@sdk-58`:
 - `withExclusiveTransactionAsync` abre outra conexão e ignora `PRAGMA foreign_keys`. Para manter chaves estrangeiras, usar `withTransactionAsync`.
 - Migrações do Drizzle no app exigem importar `.sql` (`babel-plugin-inline-import` e `sql` em `sourceExts` do Metro). Ainda não testado no bundle.
 
-### Versões instaladas no teste
+## O que a etapa 1 ensinou
+
+- `react-dom` fica fixo na versão do `react`: sem isso o npm puxa a 19.3.1 por dependência transitiva e a instalação falha com ERESOLVE.
+- TypeScript 6 não carrega mais `@types/*` sozinho: `types: ["jest", "node"]` no `tsconfig.json`.
+- Os erros de tipo de CSS do template não existem aqui, porque o código de exemplo não foi usado.
+- `NativeTabs` vem de `expo-router/native-tabs`. O caminho `unstable-native-tabs`, citado nas skills, é o antigo.
+- Ícones Lucide entram por `lucide-react-native/icons/<nome>`. A raiz do pacote traz milhares de ícones, e o lint a reprova. As abas usam PNG gerado dos mesmos SVGs.
+- Reanimated 4 nos testes: `resolver: 'react-native-reanimated/jest/resolver'` e `setUpTests()`.
+- No Android de borda a borda, a rolagem não desvia do teclado. `Screen` usa `react-native-keyboard-controller`.
+- Archivo é embutida no binário pelo plugin `expo-font`; não há carregamento em tempo de execução.
+- `expo-localization` ficou de fora: só há pt-BR. Entra quando houver outro idioma.
+
+## Versões instaladas no teste
 
 | Pacote | Versão |
 |---|---|

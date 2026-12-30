@@ -98,4 +98,4 @@ Os testes de integração usam o SQLite do Node, não o do aparelho. O fluxo Mae
 
 ## Já verificado
 
-Num projeto descartável, em 30/12/2026: `expo-doctor` 20/20, migração do Drizzle em SQLite real, teste com Testing Library 14, lint reprovando `domain → data` e bundle Android. **Falta verificar:** build nativo e execução em aparelho, nas duas plataformas.
+Num projeto descartável, em 30/12/2026: `expo-doctor` 20/20, migração do Drizzle em SQLite real, teste com Testing Library 14, lint reprovando `domain → data` e bundle Android. Na etapa 1, build nativo e execução no simulador iOS e no emulador Android. **Falta verificar:** aparelho físico, nas duas plataformas.

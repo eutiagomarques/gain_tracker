@@ -2,7 +2,7 @@
 
 App Android e iOS para registro de treinos de força, evolução de carga e recordes pessoais. Offline-first, em React Native e TypeScript.
 
-**Estado:** planejamento concluído. O código do app começa na etapa 1.
+**Estado:** etapa 1 (fundação) implementada. Próxima: exercícios e rotinas.
 
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -10,3 +10,22 @@ App Android e iOS para registro de treinos de força, evolução de carga e reco
 - [Contexto e estado atual](docs/CONTEXT.md)
 - [Identidade e design system](docs/DESIGN.md)
 - [Tokens de design](docs/design-tokens.json)
+
+## Rodar
+
+Requer Node 26 e, para o build nativo, Xcode com CocoaPods ou Android Studio.
+
+```bash
+npm install
+npm run ios      # ou: npm run android
+npm start        # Metro, quando o app já está instalado
+```
+
+O Android precisa de `JAVA_HOME` e `ANDROID_HOME`. No macOS, com o Android Studio instalado:
+
+```bash
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+```
+
+`npm run check` roda formato, lint, tipos, testes, knip e expo-doctor. A galeria de componentes fica em Ajustes, só em desenvolvimento.

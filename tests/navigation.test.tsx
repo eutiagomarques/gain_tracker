@@ -17,10 +17,14 @@ describe('navigation', () => {
     ['/history', 'Nenhum treino registrado'],
     ['/progress', 'Sem dados para comparar'],
     ['/settings', 'Perfil local'],
-  ])('shows the tab at %s', async (initialUrl, content) => {
+    ['/exercises', 'Agachamento búlgaro'],
+    ['/exercises/form', 'Salvar exercício'],
+    ['/routines/editor', 'Salvar rotina'],
+    ['/routines/editor?id=missing', 'Rotina não encontrada'],
+  ])('shows the screen at %s', async (initialUrl, content) => {
     await renderRouter('./src/app', { initialUrl });
     expect(await screen.findByText(content)).toBeOnTheScreen();
-    expect(screen).toHavePathname(initialUrl);
+    expect(screen).toHavePathname(initialUrl.split('?')[0] ?? '');
   });
 
   it('opens the component gallery in development', async () => {

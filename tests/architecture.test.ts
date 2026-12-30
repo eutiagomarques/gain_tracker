@@ -27,13 +27,15 @@ describe('layer boundaries', () => {
     ['react in domain', 'src/features/workout/domain/x.ts', 'react'],
     ['expo in core/domain', 'src/core/domain/x.ts', 'expo-haptics'],
     ['the design system in domain', 'src/features/workout/domain/x.ts', '@/core/design-system'],
-    ['ui in application', 'src/features/workout/application/x.ts', '../ui/workout-screen'],
+    ['the schema in ui', 'src/features/routines/ui/x.tsx', '@/core/db'],
+    ['data in ui', 'src/features/routines/ui/x.tsx', '../data/drizzle-routine-repository'],
+    ['ui in application', 'src/features/workout/application/x.ts', '../ui/history-screen'],
     [
       'the inside of another feature',
       'src/features/progress/ui/x.tsx',
-      '@/features/workout/ui/workout-screen',
+      '@/features/workout/ui/history-screen',
     ],
-    ['the inside of a feature in a route', 'src/app/x.tsx', '@/features/workout/ui/workout-screen'],
+    ['the inside of a feature in a route', 'src/app/x.tsx', '@/features/workout/ui/history-screen'],
     ['a feature in the design system', 'src/core/design-system/x.ts', '@/features/workout'],
     [
       'a platform implementation in ui',
@@ -49,6 +51,7 @@ describe('layer boundaries', () => {
     ['the design system in ui', 'src/features/workout/ui/x.tsx', '@/core/design-system'],
     ['a public entry in a route', 'src/app/x.tsx', '@/features/workout'],
     ['react in ui', 'src/features/workout/ui/x.tsx', 'react'],
+    ['the schema in data', 'src/features/routines/data/x.ts', '@/core/db'],
     ['a platform port in ui', 'src/features/settings/ui/x.tsx', '@/core/platform/telemetry'],
   ])('accepts %s', async (_, filePath, source) => {
     expect(await errorsFor(filePath, `import '${source}';`)).toEqual([]);

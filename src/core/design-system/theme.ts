@@ -7,7 +7,7 @@ export interface Theme {
   colors: Record<ColorName, string>;
 }
 
-/** O tema segue o sistema. */
+/** The theme follows the system. */
 export function useTheme(): Theme {
   const scheme: ColorScheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   return { scheme, colors: colors[scheme] };

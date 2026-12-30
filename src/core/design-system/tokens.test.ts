@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { z } from 'zod';
 
-import { colors, radius, spacing, typography } from './tokens';
+import { colors, radius, spacing, typography, type ColorName } from './tokens';
 
 const px = z
   .string()
@@ -44,8 +44,8 @@ const source = z
 const byName = (tokens: { name: string; value: number }[]) =>
   Object.fromEntries(tokens.map(({ name, value }) => [name, value]));
 
-describe('tokens em código', () => {
-  it.each(['light', 'dark'] as const)('cores do tema %s são as do documento', (scheme) => {
+describe('tokens in code', () => {
+  it.each(['light', 'dark'] as const)('%s colors match the document', (scheme) => {
     const expected = Object.fromEntries(
       source.color.tokens.map(({ name, value }) => [
         name,
@@ -55,12 +55,53 @@ describe('tokens em código', () => {
     expect(colors[scheme]).toEqual(expected);
   });
 
-  it('tipografia, espaço e raio são os do documento', () => {
+  it('typography, spacing and radius match the document', () => {
     const styles = source.type.groups.flatMap((group) => group.styles);
     expect(typography).toEqual(
       Object.fromEntries(styles.map(({ name, ...style }) => [name, style])),
     );
     expect(spacing).toEqual(byName(source.spacing.tokens));
     expect(radius).toEqual(byName(source.radius.tokens));
+  });
+});
+
+function luminance(hex: string): number {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((start) => {
+    const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string): number {
+  const [dark = 0, light = 0] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+const readableOn: [ColorName, ColorName[]][] = [
+  ['ink', ['bg', 'surface', 'sunken', 'brand-soft']],
+  ['ink-muted', ['bg', 'surface', 'sunken', 'brand-soft']],
+  ['brand', ['bg', 'surface', 'brand-soft']],
+  ['danger', ['bg', 'surface']],
+  ['active', ['bg', 'surface']],
+  ['pr-ink', ['bg', 'surface', 'brand-soft']],
+  ['on-brand', ['brand']],
+  ['on-pr', ['pr']],
+  ['on-field', ['field']],
+];
+
+describe.each(['light', 'dark'] as const)('%s contrast', (scheme) => {
+  const palette = colors[scheme];
+
+  it.each(readableOn)('%s is readable (4.5:1) on its allowed backgrounds', (text, backgrounds) => {
+    for (const background of backgrounds) {
+      expect(contrast(palette[text], palette[background])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('control borders are visible (3:1) on bg, surface and sunken', () => {
+    for (const background of ['bg', 'surface', 'sunken'] as const) {
+      expect(contrast(palette['line-strong'], palette[background])).toBeGreaterThanOrEqual(3);
+    }
   });
 });

@@ -21,7 +21,7 @@ module.exports = defineConfig([
       parserOptions: { projectService: true },
     },
     rules: {
-      // A raiz do pacote traz todos os ícones para o bundle.
+      // The package root pulls every icon into the bundle.
       '@typescript-eslint/no-restricted-imports': [
         'error',
         {
@@ -34,7 +34,7 @@ module.exports = defineConfig([
           ],
         },
       ],
-      // `as` exige um disable com justificativa. `as const` continua livre.
+      // `as` needs a disable with a reason. `as const` stays free.
       '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
       '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
       '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],

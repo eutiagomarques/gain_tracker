@@ -22,29 +22,35 @@ async function errorsFor(filePath: string, code: string) {
 
 const forbidden = ['boundaries/dependencies'];
 
-describe('fronteiras entre camadas', () => {
+describe('layer boundaries', () => {
   it.each([
-    ['react no domain', 'src/features/workout/domain/x.ts', 'react'],
-    ['expo no core/domain', 'src/core/domain/x.ts', 'expo-haptics'],
-    ['design system no domain', 'src/features/workout/domain/x.ts', '@/core/design-system'],
-    ['ui no application', 'src/features/workout/application/x.ts', '../ui/workout-screen'],
+    ['react in domain', 'src/features/workout/domain/x.ts', 'react'],
+    ['expo in core/domain', 'src/core/domain/x.ts', 'expo-haptics'],
+    ['the design system in domain', 'src/features/workout/domain/x.ts', '@/core/design-system'],
+    ['ui in application', 'src/features/workout/application/x.ts', '../ui/workout-screen'],
     [
-      'interior de outra feature',
+      'the inside of another feature',
       'src/features/progress/ui/x.tsx',
       '@/features/workout/ui/workout-screen',
     ],
-    ['interior de feature na rota', 'src/app/x.tsx', '@/features/workout/ui/workout-screen'],
-    ['feature no design system', 'src/core/design-system/x.ts', '@/features/workout'],
-  ])('reprova %s', async (_, filePath, source) => {
+    ['the inside of a feature in a route', 'src/app/x.tsx', '@/features/workout/ui/workout-screen'],
+    ['a feature in the design system', 'src/core/design-system/x.ts', '@/features/workout'],
+    [
+      'a platform implementation in ui',
+      'src/features/settings/ui/x.tsx',
+      '@/core/platform/local/console-telemetry',
+    ],
+  ])('rejects %s', async (_, filePath, source) => {
     expect(await errorsFor(filePath, `import '${source}';`)).toEqual(forbidden);
   });
 
   it.each([
-    ['core/domain no domain', 'src/features/workout/domain/x.ts', '@/core/domain/decimal'],
-    ['design system na ui', 'src/features/workout/ui/x.tsx', '@/core/design-system'],
-    ['entrada pública na rota', 'src/app/x.tsx', '@/features/workout'],
-    ['react na ui', 'src/features/workout/ui/x.tsx', 'react'],
-  ])('aceita %s', async (_, filePath, source) => {
+    ['core/domain in domain', 'src/features/workout/domain/x.ts', '@/core/domain/decimal'],
+    ['the design system in ui', 'src/features/workout/ui/x.tsx', '@/core/design-system'],
+    ['a public entry in a route', 'src/app/x.tsx', '@/features/workout'],
+    ['react in ui', 'src/features/workout/ui/x.tsx', 'react'],
+    ['a platform port in ui', 'src/features/settings/ui/x.tsx', '@/core/platform/telemetry'],
+  ])('accepts %s', async (_, filePath, source) => {
     expect(await errorsFor(filePath, `import '${source}';`)).toEqual([]);
   });
 });

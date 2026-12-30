@@ -7,7 +7,7 @@ module.exports = {
   moduleNameMapper: {
     '^@/assets/(.*)$': '<rootDir>/assets/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
-    // O pacote aponta para ESM; o Jest usa a versão CommonJS.
+    // The package points to ESM; Jest runs the CommonJS build.
     '^lucide-react-native/icons/(.*)$':
       '<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js',
   },

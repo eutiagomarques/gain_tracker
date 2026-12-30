@@ -27,13 +27,13 @@ const themes = [
   { scheme: 'dark', label: 'gallery.themeDark' },
 ] as const;
 
-// Object.keys devolve string[]; os objetos são literais fechados deste módulo de tokens.
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- ver acima
+// Object.keys returns string[]; these objects are closed literals from the tokens module.
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- see above
 const variants = Object.keys(typography) as TextVariant[];
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- ver acima
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- see above
 const colorNames = Object.keys(palette.light) as ColorName[];
 
-/** Vitrine dos primitivos. Só existe em desenvolvimento. */
+/** Showcase of the primitives. Development only. */
 export function GalleryScreen() {
   return (
     <Screen>
@@ -49,9 +49,7 @@ export function GalleryScreen() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card>
-      <Text variant="heading" role="heading">
-        {title}
-      </Text>
+      <Text variant="heading">{title}</Text>
       {children}
     </Card>
   );

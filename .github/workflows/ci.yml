@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**', 'fix/**']
   pull_request:
 
 permissions:
@@ -29,5 +29,5 @@ jobs:
       - run: npm test -- --ci
       - run: npm run unused
       - run: npm run doctor
-      # Prova que o app empacota nas duas plataformas, sem gerar binário.
+      # Proves the app bundles for both platforms, without building a binary.
       - run: npx expo export --platform ios --platform android

@@ -3,12 +3,12 @@ import { initReactI18next } from 'react-i18next';
 
 import { ptBR } from './locales/pt-BR';
 
-/** O produto existe só em pt-BR. Outro idioma entra como mais um recurso aqui. */
+/** The product ships in pt-BR only. Another language is one more resource here. */
 void i18next.use(initReactI18next).init({
   lng: 'pt-BR',
   resources: { 'pt-BR': { translation: ptBR } },
   interpolation: { escapeValue: false },
-  // Recursos locais: iniciar de forma síncrona evita uma primeira tela sem texto.
+  // Bundled resources: synchronous init avoids a first frame without text.
   initAsync: false,
 });
 

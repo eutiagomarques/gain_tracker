@@ -6,7 +6,7 @@ import { fontFamily, typography, type ColorName, type TextVariant } from './toke
 export interface TextProps extends NativeTextProps {
   variant?: TextVariant;
   color?: ColorName;
-  /** Alinha algarismos que mudam ou se comparam. Os estilos `metric-*` já ligam. */
+  /** Aligns digits that change or get compared. `metric-*` variants already do. */
   tabular?: boolean;
 }
 
@@ -20,7 +20,7 @@ export function Text({
   const theme = useTheme();
   return (
     <NativeText
-      {...(variant === 'title' && { role: 'heading' as const })}
+      {...((variant === 'title' || variant === 'heading') && { role: 'heading' as const })}
       {...props}
       style={[
         { fontFamily, color: theme.colors[color] },

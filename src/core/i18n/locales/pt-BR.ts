@@ -21,10 +21,15 @@ export const ptBR = {
     emptyBody: 'A evolução de cada exercício aparece depois do primeiro treino.',
   },
   settings: {
-    about: 'Sobre',
+    profileTitle: 'Perfil local',
+    profileBody: 'Seus dados ficam só neste aparelho.',
     version: 'Versão {{version}}',
-    developer: 'Desenvolvimento',
-    openGallery: 'Abrir galeria de componentes',
+    openGallery: 'Galeria de componentes',
+  },
+  error: {
+    title: 'Algo deu errado',
+    body: 'Não foi possível mostrar esta tela.',
+    retry: 'Tentar de novo',
   },
   gallery: {
     title: 'Galeria',

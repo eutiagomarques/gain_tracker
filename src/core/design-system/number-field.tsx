@@ -12,9 +12,9 @@ import { useTheme } from './theme';
 import { fontFamily, opacity, radius, spacing, stroke, typography, type TouchSize } from './tokens';
 
 export interface NumberFieldProps {
-  /** Nome lido pelo leitor de tela, com unidade: "Carga da série 4, em quilos". */
+  /** Announced by screen readers, unit included: "Carga da série 4, em quilos". */
   label: string;
-  /** `null` mostra o campo vazio. */
+  /** In the unit shown to the user; the caller converts to grams. `null` is an empty field. */
   value: number | null;
   onChangeValue: (value: number | null) => void;
   decimalPlaces?: DecimalPlaces;
@@ -33,14 +33,14 @@ export function NumberField({
   style,
 }: NumberFieldProps) {
   const theme = useTheme();
-  // Enquanto o campo tem foco, vale o texto digitado: "97," ainda não é um número.
+  // While focused, the typed text wins: "97," is not a number yet.
   const [draft, setDraft] = useState<string | null>(null);
   const focused = draft !== null;
   const formatted = value === null ? '' : formatDecimal(value, decimalPlaces);
 
   const handleChangeText = (text: string) => {
     if (!isDecimalDraft(text, decimalPlaces)) return;
-    // Alguns teclados mandam ponto; na tela o decimal é sempre vírgula.
+    // Some keyboards send a dot; the screen always shows a comma.
     setDraft(text.replace('.', ','));
     onChangeValue(parseDecimal(text));
   };
@@ -56,7 +56,7 @@ export function NumberField({
         style={[
           StyleSheet.absoluteFill,
           {
-            // O toque vale na altura toda; a caixa desenhada deixa respiro entre as linhas.
+            // The full height is touchable; the drawn box leaves room between rows.
             marginVertical: size === 'touch-workout' ? spacing['space-2'] : 0,
             backgroundColor: theme.colors.sunken,
             borderRadius: radius['radius-md'],

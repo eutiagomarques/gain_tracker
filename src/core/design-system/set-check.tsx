@@ -17,7 +17,7 @@ import {
 } from './tokens';
 
 export interface SetCheckProps {
-  /** Nome lido pelo leitor de tela, como "Concluir série 4". */
+  /** Announced by screen readers: "Concluir série 4". */
   label: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
@@ -36,14 +36,17 @@ export function SetCheck({
   const progress = useSharedValue(checked ? 1 : 0);
 
   useEffect(() => {
-    // Com movimento reduzido no sistema, o Reanimated vai direto ao estado final.
+    // With reduced motion on, Reanimated jumps straight to the final state.
     progress.set(withTiming(checked ? 1 : 0, { duration: motion.setComplete }));
   }, [checked, progress]);
 
   const fillStyle = useAnimatedStyle(() => ({ opacity: progress.get() }));
 
   const handlePress = () => {
-    if (!checked) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    if (!checked) {
+      // Feedback only: devices without a haptic engine reject, and that must not affect the set.
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    }
     onCheckedChange(!checked);
   };
 

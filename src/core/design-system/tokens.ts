@@ -1,6 +1,6 @@
 /**
- * Espelho tipado de `docs/design-tokens.json`. O teste ao lado reprova qualquer diferença.
- * É o único arquivo do app com cores e medidas literais.
+ * Typed mirror of `docs/design-tokens.json`. The test next to it fails on any difference.
+ * The only file in the app with literal colors and measurements.
  */
 
 const light = {
@@ -92,12 +92,12 @@ export const radius = {
   'radius-lg': 16,
 } as const;
 
-/** Medidas de `docs/DESIGN.md` que não estão no JSON. */
+/** Measurements from `docs/DESIGN.md` that are not in the JSON. */
 export const stroke = { control: 1.5, focus: 2, icon: 2 } as const;
 export const iconSize = { sm: 20, md: 24 } as const;
 export const setCheckSize = 32;
 export const motion = { setComplete: 150 } as const;
 export const opacity = { pressed: 0.75, disabled: 0.4 } as const;
 
-/** Alvo de toque: `touch` no geral, `touch-workout` durante o treino. */
+/** `touch` in general, `touch-workout` on screens used during a set. */
 export type TouchSize = 'touch' | 'touch-workout';

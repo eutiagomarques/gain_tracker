@@ -10,7 +10,8 @@ App de portfólio para atrair clientes freelance, com padrão sênior e chance d
 
 - Etapa 1 implementada na branch `feat/etapa-1-fundacao`, aguardando revisão. **Próximo passo: etapa 2 do `ROADMAP.md`.**
 - Build nativo e execução provados em simulador iOS 26.5 (Xcode 27.3) e emulador Android 37. Falta testar em aparelho físico.
-- O CI ainda não rodou no GitHub.
+- A branch junta duas implementações feitas em paralelo, uma neste Mac e outra em contêiner na nuvem. Base: a do Mac, provada nos simuladores. Da nuvem: portas `Telemetry` e `AuthGateway`, `composition-root.ts`, tela de erro, perfil local em Ajustes e testes.
+- O CI passou no GitHub só na versão da nuvem. A versão junta ainda não foi enviada.
 
 ## Forma de trabalho
 
@@ -41,6 +42,11 @@ Num projeto descartável com o template `default@sdk-58`:
 - Reanimated 4 nos testes: `resolver: 'react-native-reanimated/jest/resolver'` e `setUpTests()`.
 - No Android de borda a borda, a rolagem não desvia do teclado. `Screen` usa `react-native-keyboard-controller`.
 - Archivo é embutida no binário pelo plugin `expo-font`; não há carregamento em tempo de execução.
+- `react-native-keyboard-controller` nos testes: usar o mock do próprio pacote (`/jest`), registrado em `tests/setup.ts`.
+- A barra de abas nativa é desenhada pelo sistema: o Jest confere rotas e conteúdo, mas o toque nas abas só se testa no simulador.
+- `core/platform/local` só é importado por `composition-root.ts`. A interface recebe as portas por `PlatformContext`, e o lint reprova o atalho.
+- O `ErrorBoundary` da rota raiz substitui o layout inteiro, por isso traz o próprio `KeyboardProvider`.
+- Não rodar `expo-doctor` por `npm run -s`: o modo silencioso faz verificações falharem.
 - `expo-localization` ficou de fora: só há pt-BR. Entra quando houver outro idioma.
 
 ## Versões instaladas no teste

@@ -37,7 +37,7 @@ interface BaseProps extends Pick<PressableProps, 'onPress' | 'style' | 'testID'>
   accessibilityHint?: string;
 }
 
-/** Uma ação `primary` por tela. `danger` exige ícone, porque a cor sozinha não basta. */
+/** One `primary` per screen. `danger` requires an icon, because color alone is not enough. */
 export type ButtonProps = BaseProps &
   (
     | { variant?: Exclude<ButtonVariant, 'danger'>; icon?: LucideIcon }

@@ -8,7 +8,7 @@ import { useTheme } from './theme';
 import { spacing } from './tokens';
 
 export interface ScreenProps {
-  /** Título desenhado no conteúdo. Omita em telas que já têm cabeçalho nativo. */
+  /** Title drawn in the content. Leave it out on screens with a native header. */
   title?: string;
   children: ReactNode;
 }
@@ -16,7 +16,7 @@ export interface ScreenProps {
 export function Screen({ title, children }: ScreenProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  // No iOS a rolagem já desconta a área segura; no Android, sem cabeçalho, é preciso somá-la.
+  // iOS insets the scroll view by itself. Android without a header needs the inset added.
   const topInset = Platform.OS === 'android' && title !== undefined ? insets.top : 0;
 
   return (

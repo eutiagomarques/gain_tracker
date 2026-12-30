@@ -1,0 +1,87 @@
+{
+  "expo": {
+    "name": "Gain Tracker",
+    "slug": "gain-tracker",
+    "version": "0.1.0",
+    "scheme": "gaintracker",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.eutiagomarques.gaintracker",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "pt-BR",
+        "CFBundleLocalizations": ["pt-BR"]
+      }
+    },
+    "android": {
+      "package": "com.eutiagomarques.gaintracker",
+      "adaptiveIcon": {
+        "backgroundColor": "#0b5e3b",
+        "foregroundImage": "./assets/images/android-foreground.png",
+        "monochromeImage": "./assets/images/android-monochrome.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "node_modules/@expo-google-fonts/archivo/400Regular/Archivo_400Regular.ttf",
+              "node_modules/@expo-google-fonts/archivo/500Medium/Archivo_500Medium.ttf",
+              "node_modules/@expo-google-fonts/archivo/600SemiBold/Archivo_600SemiBold.ttf",
+              "node_modules/@expo-google-fonts/archivo/700Bold/Archivo_700Bold.ttf",
+              "node_modules/@expo-google-fonts/archivo/800ExtraBold/Archivo_800ExtraBold.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Archivo",
+                "fontDefinitions": [
+                  {
+                    "path": "node_modules/@expo-google-fonts/archivo/400Regular/Archivo_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/archivo/500Medium/Archivo_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/archivo/600SemiBold/Archivo_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/archivo/700Bold/Archivo_700Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "node_modules/@expo-google-fonts/archivo/800ExtraBold/Archivo_800ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0b5e3b",
+          "image": "./assets/images/splash.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-status-bar",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "icon": "./assets/images/icon.png"
+  }
+}

@@ -48,7 +48,7 @@ tela → caso de uso → repositório SQLite → tabela outbox (mesma transaçã
                               SyncEngine ↔ Firestore
 ```
 
-Desde a etapa 2: ids UUIDv7 gerados no aparelho, `updated_at` e `deleted_at`. A outbox só nasce na etapa 6; na primeira conexão, tudo que existe é enviado.
+Desde a etapa 2: ids UUIDv7 gerados no aparelho, `updated_at` e `deleted_at` em `exercise` e `routine`. A outbox só nasce na etapa 6; na primeira conexão, tudo que existe é enviado.
 
 - Treino concluído vira um documento com as séries embutidas: uma leitura por treino.
 - Conflito: última escrita vence por agregado, com horário do servidor. Exclusão usa marca, não remoção.
@@ -76,9 +76,23 @@ Dados persistidos vêm de consultas observáveis. Zustand guarda só estado efê
 ### 6. Gráficos próprios
 `victory-native` 45 exige Skia ≥ 2.15.5 e o SDK 58 fixa 2.14.0. Linha e barras em SVG com d3 bastam, e pesam menos.
 
+### 7. Rotina é um agregado
+O repositório lê e grava a rotina inteira, com exercícios e séries, numa transação. Os ids dos filhos se mantêm, mas só a rotina tem `updated_at` e `deleted_at`: é ela a unidade de conflito na sincronização.
+
+O editor trabalha num rascunho e só grava ao salvar, porque uma rotina pela metade não serve. É o oposto do treino em execução, em que cada série é gravada na hora.
+
+### 8. Catálogo de exercícios
+- Vem no código (`features/exercises/data/catalog.ts`), escrito para o app, sem conteúdo de terceiros.
+- Ids fixos e legíveis, iguais em todos os aparelhos: uma rotina sincronizada aponta para o mesmo exercício. Um id publicado não muda.
+- Copiado para o SQLite a cada início, gravando só o que mudou. O app novo atualiza o catálogo sem migração.
+- Não pode ser editado nem excluído. O exercício personalizado pode; excluído, some da busca e continua nas rotinas que o usam.
+
+### 9. Ordenar com botões
+Rotinas e exercícios sobem e descem por botões, e não por arrastar. Funciona com leitor de tela e com uma mão, sem outra dependência.
+
 ## Modelo inicial
 
-`exercise`, `routine`, `routine_exercise`, `routine_set`, `workout`, `workout_exercise`, `workout_set`, `personal_record` (cache recalculável).
+`exercise`, `routine`, `routine_exercise`, `routine_set`, `workout`, `workout_exercise`, `workout_set`, `personal_record` (cache recalculável). As quatro primeiras existem desde a etapa 2. Tipo de série, RPE, descanso e notas entram na etapa 3, por migração aditiva.
 
 Regras:
 - **1RM:** Epley, `carga × (1 + reps/30)`; com 1 repetição, a própria carga. Só séries de trabalho com até 10 repetições.
@@ -98,4 +112,4 @@ Os testes de integração usam o SQLite do Node, não o do aparelho. O fluxo Mae
 
 ## Já verificado
 
-Num projeto descartável, em 30/12/2026: `expo-doctor` 20/20, migração do Drizzle em SQLite real, teste com Testing Library 14, lint reprovando `domain → data` e bundle Android. **Falta verificar:** build nativo e execução em aparelho, nas duas plataformas.
+Num projeto descartável, em 30/12/2026: `expo-doctor` 20/20, migração do Drizzle em SQLite real, teste com Testing Library 14, lint reprovando `domain → data` e bundle Android. Na etapa 1, build nativo e execução no simulador iOS e no emulador Android. Na etapa 2, migrações e catálogo no SQLite dos dois, e rotina mantida após encerrar o app sem rede. **Falta verificar:** aparelho físico, nas duas plataformas.

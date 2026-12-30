@@ -75,7 +75,7 @@ Resumo pós-treino em 1080 × 1920, com a melhor série como herói. Forneça tr
 
 ### AppIcon
 
-Ícone do app em iOS, Android e versões pequenas. Forneça os arquivos de `assets/Marca`. Não gire o símbolo, não troque a anilha amarela de posição e não coloque texto no ícone.
+Ícone do app em iOS, Android e versões pequenas. Forneça os arquivos de `assets/brand`. Não gire o símbolo, não troque a anilha amarela de posição e não coloque texto no ícone.
 
 ![AppIcon](design/AppIcon-light.png)
 

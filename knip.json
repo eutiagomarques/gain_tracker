@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/core/design-system/index.ts"],
+  "ignore": [".claude/**"],
+  "ignoreDependencies": ["@expo-google-fonts/archivo", "babel-preset-expo"]
+}

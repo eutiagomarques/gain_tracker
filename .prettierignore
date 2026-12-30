@@ -1,0 +1,10 @@
+.claude/
+.expo/
+android/
+ios/
+coverage/
+dist/
+docs/
+package-lock.json
+expo-env.d.ts
+*.md

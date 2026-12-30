@@ -1,0 +1,10 @@
+.claude/
+.expo/
+.mcp.json
+CLAUDE.md
+README.md
+assets/
+coverage/
+docs/
+node_modules/
+package-lock.json

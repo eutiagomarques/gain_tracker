@@ -27,7 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --ci
-      - run: npm run knip
+      - run: npm run unused
       - run: npm run doctor
       # Prova que o app empacota nas duas plataformas, sem gerar binário.
       - run: npx expo export --platform ios --platform android

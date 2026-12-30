@@ -13,9 +13,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",
-    "knip": "knip",
+    "unused": "knip",
     "doctor": "npx --yes expo-doctor@1",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run knip && npm run doctor",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run unused && npm run doctor",
     "prepare": "husky"
   },
   "dependencies": {
